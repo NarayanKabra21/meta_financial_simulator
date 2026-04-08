@@ -1,0 +1,52 @@
+name: finagent-openenv
+version: 1.0.0
+entrypoint: backend/app/env/financial_env.py
+environment_type: real_world_finance
+api:
+  reset: /reset
+  step: /step
+  state: /state
+action_space:
+  type: discrete
+  actions:
+    - save_money
+    - invest_stock
+    - pay_debt
+    - take_loan
+    - spend_luxury
+    - buy_insurance
+observation_space:
+  type: object
+  schema:
+    balance: float
+    monthly_income: float
+    expenses: float
+    debt: float
+    credit_score: int
+    investments: float
+    market_trend: float
+    emergency_risk: float
+    month: int
+    history: list
+reward:
+  type: dense
+  range: [-1.0, 1.0]
+  partial_progress_signals:
+    - net_worth_growth
+    - debt_quality
+    - credit_score_trend
+    - safety_buffer
+tasks:
+  - name: easy
+    grader: backend/app/tasks/easy.py
+    score_range: [0.0, 1.0]
+  - name: medium
+    grader: backend/app/tasks/medium.py
+    score_range: [0.0, 1.0]
+  - name: hard
+    grader: backend/app/tasks/hard.py
+    score_range: [0.0, 1.0]
+agent:
+  provider: ollama
+  model: llama3
+  temperature: 0
